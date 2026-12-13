@@ -1,0 +1,122 @@
+@import 'tailwindcss';
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #203341;
+  background: #f5f4ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+:focus-visible { outline: 3px solid #d66b4d; outline-offset: 2px; }
+
+.app-shell { min-height: 100vh; background: #f5f4ef; }
+.dark-theme { color: #e8edf0; background: #142431; }
+.dark-theme .surface { background: #203746; border-color: #38505e; color: #e8edf0; }
+.dark-theme .muted { color: #b4c1c9; }
+.dark-theme input, .dark-theme textarea, .dark-theme select { background: #172e3d; color: #f4f7f8; border-color: #526978; }
+.dark-theme .page-bg { background: #142431; }
+.dark-theme .subtle-bg { background: #1a303e; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+.dark-theme .surface [class~="text-[#203946]"],
+.dark-theme .surface [class~="text-[#263d49]"],
+.dark-theme .surface [class~="text-[#304a55]"],
+.dark-theme .surface [class~="text-[#34515c]"],
+.dark-theme .surface [class~="text-[#405b64]"],
+.dark-theme .surface [class~="text-[#47616a]"],
+.dark-theme .surface [class~="text-[#52666e]"],
+.dark-theme .surface [class~="text-[#5e7076]"],
+.dark-theme .surface [class~="text-[#5f7075]"],
+.dark-theme .surface [class~="text-[#5f7075]"],
+.dark-theme .surface [class~="text-[#626f71]"] {
+  color: #e1eaed !important;
+}
+.dark-theme .surface [class~="bg-white"] {
+  background: #1a303e !important;
+  border-color: #526978 !important;
+}
+.dark-theme .surface input,
+.dark-theme .surface textarea,
+.dark-theme .surface select {
+  background: #172e3d;
+  color: #f4f7f8;
+  border-color: #526978;
+}
+.dark-theme header {
+  background: #1c3342;
+  border-color: #38505e;
+}
+.dark-theme header [class~="text-[#193746]"],
+.dark-theme header [class~="text-[#263d49]"],
+.dark-theme header [class~="text-[#64737a]"],
+.dark-theme header [class~="text-[#5f7075]"] {
+  color: #e1eaed !important;
+}
+.dark-theme header select,
+.dark-theme header button {
+  background: #203746;
+  color: #e1eaed;
+  border-color: #526978;
+}
+
+/* Accessibility: improve custom text colors in dark mode */
+.dark-theme .surface [class*="text-[#"] {
+  color: #e8edf0 !important;
+}
+
+
+/* =====================================
+   DARK MODE ACCESSIBILITY FIXES
+   Axe WCAG 2.1 AA Contrast
+===================================== */
+
+/* Overview, budget and secondary green labels */
+.dark-theme .surface [class~="text-[#a94f36]"],
+.dark-theme .surface [class~="text-[#315647]"],
+.dark-theme .surface [class~="text-[#426f55]"],
+.dark-theme .surface [class~="text-[#476b58]"],
+.dark-theme .surface [class~="text-[#466b56]"],
+.dark-theme .surface [class~="text-[#466575]"] {
+  color: #e8edf0 !important;
+}
+
+/* Activity View, Edit and Rename buttons */
+.dark-theme .surface button[aria-label^="View "],
+.dark-theme .surface button[aria-label^="Edit "],
+.dark-theme .surface button[aria-label^="Rename "] {
+  color: #e8edf0 !important;
+}
+
+/* Archive and Delete buttons */
+.dark-theme .surface button[aria-label^="Delete "],
+.dark-theme .surface button[aria-label^="Archive "] {
+  color: #ffb4a3 !important;
+}
+
+/* Empty-state background */
+.dark-theme .surface [class~="bg-[#f8faf6]"] {
+  background-color: #1a303e !important;
+  border-color: #526978 !important;
+}
+
+/* Footer contrast */
+.dark-theme footer,
+.dark-theme footer span {
+  color: #e1eaed !important;
+}
+
+
+/* Fix Sightseeing badge contrast in dark mode */
+.dark-theme .surface span[class~="bg-[#e7f1e9]"] {
+  background-color: #28543d !important;
+  color: #f1f7f3 !important;
+}
